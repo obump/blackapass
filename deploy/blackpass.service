@@ -1,0 +1,17 @@
+[Unit]
+Description=Blackpass Raspberry Pi Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/blackpass
+EnvironmentFile=-/home/pi/blackpass/.env
+ExecStart=/home/pi/blackpass/.venv/bin/python /home/pi/blackpass/app.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+

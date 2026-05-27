@@ -1,0 +1,6 @@
+Flask==3.0.3
+python-dotenv==1.0.1
+opencv-python==4.10.0.84
+RPi.GPIO==0.7.1
+mfrc522==0.0.7
+

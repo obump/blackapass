@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blackpass</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Blackpass</h1>
+          <p id="serverTime">연결 대기 중</p>
+        </div>
+        <div class="status-pill" id="cameraState">CAMERA</div>
+      </header>
+
+      <section class="stream-panel" aria-label="camera stream">
+        <img class="stream" src="{{ url_for('video_feed') }}" alt="Raspberry Pi camera stream">
+      </section>
+
+      <section class="metrics" aria-label="device state">
+        <article class="metric">
+          <span class="label">충돌 감지</span>
+          <strong id="collisionValue">-</strong>
+          <small id="pressureDetail">센서 확인 중</small>
+        </article>
+        <article class="metric">
+          <span class="label">RFID UID</span>
+          <strong id="uidValue">-</strong>
+          <small id="uidDetail">카드 대기 중</small>
+        </article>
+      </section>
+
+      <section class="user-panel" aria-label="rfid user">
+        <div>
+          <span class="label">태그 사용자</span>
+          <strong id="userValue">-</strong>
+        </div>
+        <small id="userDetail">등록된 UID가 인식되면 사용자 정보가 표시됩니다.</small>
+      </section>
+
+      <section class="event-panel" aria-label="event history">
+        <div class="section-title">최근 기록</div>
+        <ul id="eventList" class="event-list"></ul>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
